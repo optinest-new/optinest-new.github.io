@@ -1,0 +1,119 @@
+backend:
+  # For production, replace with your actual repo path.
+  # Example: your-org/your-repo
+  name: github
+  repo: optinest-new/optinest-new.github.io
+  branch: main
+
+# Enables local editing via `npx decap-server`
+local_backend: true
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: settings
+    label: Site Settings
+    files:
+      - label: Global Settings
+        name: site_settings
+        file: content/settings/site.md
+        fields:
+          - { label: Site Name, name: siteName, widget: string }
+          - { label: Site URL, name: siteUrl, widget: string }
+          - { label: Default Title, name: defaultTitle, widget: string }
+          - { label: Default Description, name: defaultDescription, widget: text }
+          - { label: Logo Path, name: logoPath, widget: string }
+          - label: Social Links
+            name: socialLinks
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string }
+          - { label: Contact Email, name: contactEmail, widget: string }
+          - { label: Phone, name: phone, widget: string }
+          - { label: Address, name: address, widget: string }
+          - { label: Default OG Image, name: ogImageDefault, widget: string }
+          - { label: Notes, name: body, widget: markdown, required: false }
+
+  - name: pages
+    label: Static Pages
+    files:
+      - label: About Page
+        name: about_page
+        file: content/pages/about.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Hero Image, name: heroImage, widget: image }
+          - { label: Body, name: body, widget: markdown }
+
+      - label: Contact Page
+        name: contact_page
+        file: content/pages/contact.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Success Message, name: successMessage, widget: string }
+          - { label: Body, name: body, widget: markdown }
+
+      - label: Services Overview Page
+        name: services_overview_page
+        file: content/pages/services.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Body, name: body, widget: markdown }
+
+  - name: services
+    label: Service Pages
+    folder: content/services
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Excerpt, name: excerpt, widget: text, required: false }
+      - { label: Cover Image, name: coverImage, widget: image }
+      - { label: CTA Label, name: ctaLabel, widget: string, required: false }
+      - { label: CTA Href, name: ctaHref, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: blog
+    label: Blog Posts
+    folder: content/blog
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Date, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false }
+      - { label: Author, name: author, widget: string, default: Roberto Vinuya }
+      -
+        label: Category
+        name: category
+        widget: select
+        options:
+          - Conversion
+          - SEO
+          - Web Design
+          - Web Development
+          - Content Strategy
+          - Analytics
+          - UX
+          - Strategy
+      - label: Tags
+        name: tags
+        widget: list
+        field: { label: Tag, name: tag, widget: string }
+      - { label: Cover Image, name: coverImage, widget: image }
+      - { label: Draft, name: draft, widget: boolean, required: false, default: false }
+      - { label: Canonical URL, name: canonicalUrl, widget: string, required: false }
+      - { label: Featured Post, name: featured, widget: boolean, required: false, default: false }
+      - { label: Body, name: body, widget: markdown }
