@@ -1,7 +1,7 @@
 backend:
   # For production, replace with your actual repo path.
   # Example: your-org/your-repo
-  name: github
+  name: git-gateway
   repo: optinest-new/optinest-new.github.io
   branch: main
 
